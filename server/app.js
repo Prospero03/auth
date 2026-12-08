@@ -18,6 +18,8 @@ app.use(cors({
 app.use(cookieParser())
 app.use('/api/v1', apiRouter)
 
+
+
 const start = async()=>{
     await database.authenticate()
     await database.sync({alter:true})

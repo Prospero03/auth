@@ -46,13 +46,14 @@ class userController{
             {expiresIn: "30d"}
         )
         
-        req.cookie('ApiToken', token,{
+        res.cookie('ApiToken', token,{
+            httpOnly: true,
             sameSite: 'None',
             secure: true,
             maxAge: 30 * 24 * 60 * 60 * 1000,
         })
 
-        return res.status(200).json({success:true, message: 'вы успешно авторизовались', role})
+        return res.status(200).json({success:true, message: 'вы успешно авторизовались', role: existingUser.role})
     }
     async cookie(req,res){
         const token = req.cookies.ApiToken
