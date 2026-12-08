@@ -63,7 +63,10 @@ class userController{
         return res.status(200).json({success:true, message: true})
     }
     async profile(req,res){
-        // TODO добавить middleware - profile
+        const {user}= req
+        return res.status(200).json({success:true, data: {
+            phone: user.phone
+        }})
     }
 }
 
