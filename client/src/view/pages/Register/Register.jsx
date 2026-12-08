@@ -4,6 +4,7 @@ import {useSelector} from 'react-redux'
 import axios from 'axios'
 import {toast} from 'react-toastify'
 import {Link, useNavigate} from 'react-router-dom'
+import {IMaskInput} from 'react-imask'
 
 const Register = () => {
     const [Inputs, setInputs] = useState({
@@ -39,7 +40,13 @@ const Register = () => {
         <form onSubmit={handlerRegister}>
           <div>
             <label htmlFor='phone'>Телефон</label>
-            <input id='phone' type='text' name='phone' onChange={change} value={Inputs.phone} required/>
+            <IMaskInput
+              mask={'+{7}(000)-000-00-00'}
+              name='phone' 
+              value={Inputs.phone} 
+              onAccept={(value) => setInputs({...Inputs, phone:value})}
+              required
+            />
           </div>
           <div>
             <label htmlFor='password'>Пароль</label>
